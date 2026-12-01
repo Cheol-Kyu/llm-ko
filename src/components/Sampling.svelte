@@ -29,7 +29,7 @@
 		<div class="sampling-type">
 			<div class="title flex items-center gap-[2px]">
 				<TextbookTooltip id="sampling">
-					<div>샘플링</div></TextbookTooltip
+					<div>샘플링 (상위 k개)</div></TextbookTooltip
 				>
 				<!-- <HelpPopover
 					id="sampling-help"
@@ -39,48 +39,6 @@
 				>
 					{`Changes how next \ntoken is selected from \nprobability distribution.`}
 				</HelpPopover> -->
-			</div>
-			<div class="sampling-type-input flex">
-				<Radio
-					class={`type-btn ${disabled ? 'disabled' : ''}`}
-					inline
-					name="sampling-type"
-					value="top-k"
-					on:click={(e) => {
-						e.stopPropagation();
-					}}
-					on:change={(e) => {
-						e.target.checked && sampling.set({ type: 'top-k', value: 5 });
-						window.dataLayer?.push({
-							event: 'sampling-selected',
-							sampling_type: 'top-k',
-							user_id: $userId
-						});
-					}}
-					checked={$sampling.type === 'top-k'}
-					{disabled}
-					color="purple">Top-k</Radio
-				>
-				<Radio
-					class={`type-btn ${disabled ? 'disabled' : ''}`}
-					inline
-					name="sampling-type"
-					value="top-p"
-					checked={$sampling.type === 'top-p'}
-					on:click={(e) => {
-						e.stopPropagation();
-					}}
-					on:change={(e) => {
-						e.target.checked && sampling.set({ type: 'top-p', value: 0.5 });
-						window.dataLayer?.push({
-							event: 'sampling-selected',
-							sampling_type: 'top-p',
-							user_id: $userId
-						});
-					}}
-					{disabled}
-					color="purple">Top-p</Radio
-				>
 			</div>
 		</div>
 	</Slider>

@@ -109,6 +109,11 @@
 {/if}
 
 <style lang="scss">
+	// 단순화: 보조 장치 이름표는 표시하지 않음
+	:global(.guide-text) {
+		display: none !important;
+	}
+
 	.activation,
 	.residual,
 	.dropout,

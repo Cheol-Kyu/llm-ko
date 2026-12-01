@@ -118,7 +118,7 @@
 			onMouseOver: () => {
 				const paths = d3.select(`g.qkv`).selectAll('path');
 				paths.transition().duration(100).style('opacity', 1);
-				tooltip.set('클릭하면 Q·K·V 계산 과정을 볼 수 있어요');
+				tooltip.set(null);
 			},
 			onMouseOut: () => {
 				const paths = d3.select(`g.qkv`).selectAll('path');
@@ -130,7 +130,7 @@
 				textPages.find((page) => page.id === 'qkv')?.complete();
 
 				if ($weightPopover === 'qkv') weightPopover.set(null);
-				else weightPopover.set('qkv');
+				else weightPopover.set(null); // 단순화: 가중치 계산 팝업 사용 안 함
 			}
 		}
 	];
@@ -241,7 +241,7 @@
 				d3.select('path.value-to-out').transition().duration(100).style('opacity', 0.8);
 				d3.select('path.to-attention-out').transition().duration(100).style('opacity', 0.8);
 
-				tooltip.set('클릭하면 어텐션 출력 계산 과정을 볼 수 있어요');
+				tooltip.set(null);
 			},
 			onMouseOut: () => {
 				d3.select('path.value-to-out').transition().duration(100).style('opacity', ATTENTION_OUT);
@@ -257,7 +257,7 @@
 				textPages.find((page) => page.id === 'output-concatenation')?.complete();
 
 				if ($weightPopover === 'attention') weightPopover.set(null);
-				else weightPopover.set('attention');
+				else weightPopover.set(null); // 단순화: 가중치 계산 팝업 사용 안 함
 			}
 		},
 		{
@@ -284,7 +284,7 @@
 				d3.select('path.value-to-out').transition().duration(100).style('opacity', 0.8);
 				d3.select('path.to-attention-out').transition().duration(100).style('opacity', 0.8);
 
-				tooltip.set('클릭하면 어텐션 출력 계산 과정을 볼 수 있어요');
+				tooltip.set(null);
 			},
 			onMouseOut: () => {
 				d3.select('path.value-to-out').transition().duration(100).style('opacity', ATTENTION_OUT);
@@ -300,7 +300,7 @@
 				textPages.find((page) => page.id === 'output-concatenation')?.complete();
 
 				if ($weightPopover === 'attention') weightPopover.set(null);
-				else weightPopover.set('attention');
+				else weightPopover.set(null); // 단순화: 가중치 계산 팝업 사용 안 함
 			}
 		}
 	];
@@ -330,7 +330,7 @@
 			onMouseOver: () => {
 				const paths = d3.select(`g.mlpUp`).selectAll('path');
 				paths.transition().duration(100).style('opacity', 0.6);
-				tooltip.set('클릭하면 MLP 계산 과정을 볼 수 있어요');
+				tooltip.set(null);
 			},
 			onMouseOut: () => {
 				const paths = d3.select(`g.mlpUp`).selectAll('path');
@@ -341,7 +341,7 @@
 				e.stopPropagation();
 
 				if ($weightPopover === 'mlpUp') weightPopover.set(null);
-				else weightPopover.set('mlpUp');
+				else weightPopover.set(null); // 단순화: 가중치 계산 팝업 사용 안 함
 			}
 		}
 	];
@@ -372,7 +372,7 @@
 			onMouseOver: () => {
 				const paths = d3.select(`g.mlpDown`).selectAll('path');
 				paths.transition().duration(100).style('opacity', 0.6);
-				tooltip.set('클릭하면 MLP 계산 과정을 볼 수 있어요');
+				tooltip.set(null);
 			},
 			onMouseOut: () => {
 				const paths = d3.select(`g.mlpDown`).selectAll('path');
@@ -383,7 +383,7 @@
 				e.stopPropagation();
 
 				if ($weightPopover === 'mlpDown') weightPopover.set(null);
-				else weightPopover.set('mlpDown');
+				else weightPopover.set(null); // 단순화: 가중치 계산 팝업 사용 안 함
 			}
 		}
 	];
@@ -467,7 +467,7 @@
 				onMouseOver: () => {
 					const paths = d3.select(`g.softmax`).selectAll('path');
 					paths.transition().duration(100).style('opacity', 1);
-					tooltip.set('클릭하면 로짓 계산 과정을 볼 수 있어요');
+					tooltip.set(null);
 					// showTooltip('');
 				},
 				onMouseOut: () => {
@@ -481,7 +481,7 @@
 					textPages.find((page) => page.id === 'output-logit')?.complete();
 
 					if ($weightPopover === 'softmax') weightPopover.set(null);
-					else weightPopover.set('softmax');
+					else weightPopover.set(null); // 단순화: 가중치 계산 팝업 사용 안 함
 				}
 			}
 		]

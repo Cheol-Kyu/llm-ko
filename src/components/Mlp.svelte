@@ -55,7 +55,7 @@
 		data-click="mlp-step-title"
 	>
 		<div class="w-max">
-			<TextbookTooltip id="mlp">MLP(다층 퍼셉트론)</TextbookTooltip>
+			<TextbookTooltip id="mlp">MLP</TextbookTooltip>
 		</div>
 	</div>
 

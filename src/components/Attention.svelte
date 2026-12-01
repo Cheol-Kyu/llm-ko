@@ -54,7 +54,7 @@
 		data-click="attention-step-title"
 	>
 		<div class="w-max">
-			<TextbookTooltip id="self-attention">멀티 헤드 셀프어텐션</TextbookTooltip>
+			<TextbookTooltip id="self-attention">셀프어텐션</TextbookTooltip>
 		</div>
 	</div>
 	<div class="content relative">

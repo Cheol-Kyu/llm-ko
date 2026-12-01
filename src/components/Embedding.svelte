@@ -301,6 +301,12 @@
 </div>
 
 <style lang="scss">
+	// 단순화: 위치 정보 열은 표시하지 않음 (교재 범위 밖)
+	.column.symbol,
+	.column.position-embedding {
+		display: none !important;
+	}
+
 	.embedding-bounding {
 		top: -0.5rem;
 		padding: 0.5rem 0;

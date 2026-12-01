@@ -35,9 +35,15 @@ npm install
 npm run dev
 ```
 
-모델 파일(`static/model-ko/*.part*`, 약 859MB)은 용량 때문에 저장소에 넣지 않았습니다. 처음 한 번 [model/README.md](model/README.md)의 순서대로 만들어야 합니다. 모델 파일이 없어도 예시 문장 5개는 미리 계산된 결과로 모두 살펴볼 수 있습니다.
+모델 파일은 `static/model-ko/`에 10MB 조각 82개(약 859MB)로 들어 있습니다(원본과 같은 방식). 다시 만드는 방법은 [model/README.md](model/README.md)에 있습니다.
 
-배포(정적 사이트):
+## 배포 (GitHub Pages)
+
+기본 브랜치에 push 하면 `.github/workflows/deploy.yml`이 자동으로 빌드·배포합니다.
+처음 한 번만 저장소 **Settings → Pages → Build and deployment → Source** 를 **GitHub Actions** 로 바꿔 주세요.
+주소: `https://<사용자명>.github.io/<저장소명>/`
+
+다른 곳에 직접 배포하려면:
 
 ```bash
 BASE_PATH=/llm-ko npm run build

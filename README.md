@@ -1,65 +1,58 @@
-# Transformer Explainer: Interactive Learning of Text-Generative Models
+# Transformer Explainer 한국어판
 
-Transformer Explainer is an interactive visualization tool designed to help anyone learn how Transformer-based models like GPT work. It runs a live GPT-2 model right in your browser, allowing you to experiment with your own text and observe in real time how internal components and operations of the Transformer work together to predict the next tokens. Try Transformer Explainer at http://poloclub.github.io/transformer-explainer and watch a demo video on YouTube https://youtu.be/TFUc41G2ikY.<br/><br/>
-[![MIT license](http://img.shields.io/badge/license-MIT-brightgreen.svg)](http://opensource.org/licenses/MIT)
-[![arxiv badge](https://img.shields.io/badge/arXiv-2408.04619-red)](https://arxiv.org/abs/2408.04619)
+대규모 언어 모델(LLM)이 **다음 토큰을 예측하는 과정**을 직접 조작하며 살펴보는 고등학생용 시뮬레이션입니다.
+교재 「대규모 언어 모델(LLM) 작동 원리 이해하기」를 보조하기 위해 만들었습니다.
 
-<a href="https://youtu.be/TFUc41G2ikY" target="_blank"><img width="100%" src='https://github.com/user-attachments/assets/0a4d8888-6555-4df5-bc71-77f1299115c3'></a>
+- 원본: [poloclub/transformer-explainer](https://github.com/poloclub/transformer-explainer) (MIT) — 화면 구성을 그대로 유지
+- 모델: GPT-2 대신 [EleutherAI/polyglot-ko-1.3b](https://huggingface.co/EleutherAI/polyglot-ko-1.3b) (Apache 2.0)를 **4비트 양자화**해 브라우저에서 실행
+- **외부 LLM API를 쓰지 않습니다.** 토크나이저·모델·ONNX Runtime wasm 모두 같은 서버의 정적 파일로 제공되며, 입력 문장은 사용자 컴퓨터 밖으로 나가지 않습니다.
 
-## Live Demo
+## 교재와의 연결
 
-Try Transformer Explainer: http://poloclub.github.io/transformer-explainer
+| 교재 단원                                      | 화면에서 보는 곳                                |
+| ---------------------------------------------- | ----------------------------------------------- |
+| 토큰화(BPE), 토큰 ID                           | 임베딩 펼치기 → 토큰화 / 토큰 ID                |
+| 임베딩(벡터)                                   | 임베딩 펼치기 → 토큰 임베딩(2,048차원)          |
+| 트랜스포머·셀프어텐션 (“그것을” ↔ “컴퓨터를”) | 어텐션 펼치기 → **트랜스포머 블록 14 · 헤드 4** |
+| 다음 토큰 확률 (“달면 삼키고 쓰면” → 뱉)       | 다음 토큰 확률 펼치기                           |
+| 온도, 샘플링                                   | 위쪽 온도 / 샘플링(Top-k, Top-p)                |
+| 자기회귀적 생성                                | 생성하기 버튼을 반복해서 누르기                 |
+| 사전학습·후속 학습(SFT, RLHF)                  | 아래 설명 글                                    |
 
-## Research Paper
+예시 문장(교재 표현): `달면 삼키고 쓰면`, `용호는 새 컴퓨터를 샀다. 집에 들어와 그것을`, `용호는 도서관에서 소설책을 빌린 후, 열람실로 들어와 그것을`, `나는 학교에`, `대한민국의 수도는`
 
-[**Transformer Explainer: Learning LLM Transformers with Interactive Visual Explanation and Experimentations**](https://dl.acm.org/doi/pdf/10.1145/3772318.3791725).
-Aeree Cho, Grace C. Kim, Alexander Karpekov, Seongmin Lee, Alec Helbling, Benjamin Hoover, Zijie J. Wang, Minsuk Kahng, Duen Horng Chau.
-_Proceedings of the 2026 CHI Conference on Human Factors in Computing Systems._
+오른쪽 아래 책 아이콘의 안내(21쪽)가 교재 흐름대로 화면 곳곳을 짚어 줍니다.
 
-## How to run locally
-
-#### Prerequisites
-
-- Node.js v20 or higher
-- NPM v10 or higher
-
-#### Steps
+## 실행
 
 ```bash
-git clone https://github.com/poloclub/transformer-explainer.git
-cd transformer-explainer
 npm install
+```
+
+```bash
 npm run dev
 ```
 
-Then, on your web browser, access http://localhost:5173.
+모델 파일(`static/model-ko/*.part*`, 약 859MB)은 용량 때문에 저장소에 넣지 않았습니다. 처음 한 번 [model/README.md](model/README.md)의 순서대로 만들어야 합니다. 모델 파일이 없어도 예시 문장 5개는 미리 계산된 결과로 모두 살펴볼 수 있습니다.
 
-## Credits
+배포(정적 사이트):
 
-Transformer Explainer was created by <a href="https://aereeeee.github.io/" target="_blank">Aeree Cho</a>, <a href="https://www.linkedin.com/in/chaeyeonggracekim/" target="_blank">Grace C. Kim</a>, <a href="https://alexkarpekov.com/" target="_blank">Alexander Karpekov</a>, <a href="https://alechelbling.com/" target="_blank">Alec Helbling</a>, <a href="https://zijie.wang/" target="_blank">Jay Wang</a>, <a href="https://seongmin.xyz/" target="_blank">Seongmin Lee</a>, <a href="https://bhoov.com/" target="_blank">Benjamin Hoover</a>, and <a href="https://poloclub.github.io/polochau/" target="_blank">Polo Chau</a> at the Georgia Institute of Technology.
-
-## Citation
-
-```bibTeX
-@inproceedings{cho2026transformer,
-  title={Transformer Explainer: Learning LLM Transformers with Interactive Visual Explanation and Experimentation},
-  author={Cho, Aeree and Kim, Grace C and Karpekov, Alexander and Lee, Seongmin and Helbling, Alec and Hoover, Benjamin and Wang, Zijie J and Kahng, Minsuk and Chau, Duen Horng},
-  booktitle={Proceedings of the 2026 CHI Conference on Human Factors in Computing Systems},
-  pages={1--21},
-  year={2026}
-}
+```bash
+BASE_PATH=/llm-ko npm run build
 ```
 
-## License
+`build/` 폴더를 그대로 올리면 됩니다. 모델을 다른 곳(예: Hugging Face, CDN)에 두려면 빌드할 때 `PUBLIC_MODEL_URL=https://.../model-ko` 를 지정하세요(그 폴더에 `manifest.json`과 `*.part*`가 있어야 합니다).
 
-The software is available under the [MIT License](https://github.com/poloclub/transformer-explainer/blob/main/LICENSE).
+## 동작 환경
 
-## Contact
+- 데스크톱 Chrome/Edge 권장. WebGPU가 있으면 WebGPU로, 없으면 WebAssembly(CPU)로 자동 전환됩니다.
+- 첫 방문 때 약 0.9GB를 내려받고, 이후에는 브라우저 캐시를 사용합니다.
+- CPU(WebAssembly)로 실행하면 한 번 생성에 수 초~십여 초가 걸립니다. 모바일에서는 예시 문장만 볼 수 있습니다(원본과 동일).
 
-If you have any questions, feel free to [open an issue](https://github.com/poloclub/transformer-explainer/issues/new/choose) or contact [Aeree Cho](https://aereeeee.github.io/) or any of the contributors listed above.
+## 원본에서 바뀐 점
 
-## More AI explainers to check out
-
-- [**Diffusion Explainer**](https://poloclub.github.io/diffusion-explainer) for learning how Stable Diffusion transforms text prompt into image
-- [**CNN Explainer**](https://poloclub.github.io/cnn-explainer)
-- [**GAN Lab**](https://poloclub.github.io/ganlab) for playing with Generative Adversarial Networks in browser
+- 모든 화면 문구·안내(textbook)·설명 글을 고등학생 수준의 한국어로 다시 씀 (교재 용어 사용)
+- GPT-2(768차원·12층·12헤드) → Polyglot-Ko 1.3B(2,048차원·24층·16헤드, 어휘 30,080개)
+- 위치 정보: Polyglot-Ko는 RoPE를 쓰므로 설명을 맞게 고침, 병렬 잔차 연결 설명 추가
+- 원본의 연구용 사용 기록(Google Tag Manager)과 동의 알림 제거, KaTeX·ORT wasm·토크나이저를 CDN 대신 직접 제공
+- Linux에서 빌드가 깨지던 import 경로 대소문자, vite 버전 호환 문제 수정

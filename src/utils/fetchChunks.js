@@ -1,7 +1,13 @@
 const CACHE_PREFIX = 'onnx-model-cache';
-const CACHE_NAME = `${CACHE_PREFIX}-v2`;
+const CACHE_NAME = `${CACHE_PREFIX}-polyglot-ko-1.3b-q4-v1`;
 
-async function fetchModelChunks(chunkUrls) {
+async function fetchModelChunks(chunkUrls, onProgress) {
+	let done = 0;
+	const tick = (buf) => {
+		done += 1;
+		onProgress?.(done);
+		return buf;
+	};
 	await clearOldCaches();
 
 	let hasCache = false;
@@ -14,8 +20,8 @@ async function fetchModelChunks(chunkUrls) {
 			// console.log(`Fetching and caching: ${url}`);
 			return fetch(url).then((response) => {
 				if (response.ok) {
-					cache.put(url, response.clone());
-					return response.arrayBuffer();
+					cache.put(url, response.clone()).catch(() => {});
+					return response.arrayBuffer().then(tick);
 				} else {
 					throw new Error(`Failed to fetch ${url}`);
 				}
@@ -23,7 +29,7 @@ async function fetchModelChunks(chunkUrls) {
 		} else {
 			hasCache = true;
 			// console.log(`Using cached version: ${url}`);
-			return cachedResponses[index].arrayBuffer();
+			return cachedResponses[index].arrayBuffer().then(tick);
 		}
 	});
 
@@ -31,8 +37,8 @@ async function fetchModelChunks(chunkUrls) {
 	return { hasCache, modelBuffers };
 }
 
-export async function fetchAndMergeChunks(urls) {
-	const { hasCache, modelBuffers: chunks } = await fetchModelChunks(urls);
+export async function fetchAndMergeChunks(urls, onProgress) {
+	const { hasCache, modelBuffers: chunks } = await fetchModelChunks(urls, onProgress);
 	const totalSize = chunks.reduce((acc, chunk) => acc + chunk.byteLength, 0);
 	const mergedArray = new Uint8Array(totalSize);
 	let offset = 0;

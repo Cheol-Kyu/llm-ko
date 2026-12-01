@@ -15,6 +15,7 @@
 <div class="top-bar flex w-full items-center gap-4 px-10 py-2 pb-3" class:active={isActive}>
 	<div class="logo text-bold text-gray-700" data-click="logo">
 		T<span class="small">RANSFORMER</span> E<span class="small">XPLAINER</span>
+		<span class="ko-badge">한국어판</span>
 	</div>
 	<div class="inputs flex grow items-center">
 		<div class="input-wrapper w-full" class:active={isActive}>
@@ -27,6 +28,7 @@
 		<!-- arxiv -->
 		<a
 			href="https://dl.acm.org/doi/pdf/10.1145/3772318.3791725"
+			title="원본 Transformer Explainer 논문"
 			target="_blank"
 			data-click="pdf-btn"
 		>
@@ -47,7 +49,12 @@
 			</svg>
 		</a>
 		<!-- video -->
-		<a href="https://www.youtube.com/watch?v=ECR4oAwocjs" target="_blank" data-click="ytb-btn">
+		<a
+			href="https://www.youtube.com/watch?v=ECR4oAwocjs"
+			target="_blank"
+			title="원본 Transformer Explainer 소개 영상(영어)"
+			data-click="ytb-btn"
+		>
 			<svg
 				class="h-6 w-6 text-gray-800 dark:text-white"
 				aria-hidden="true"
@@ -67,6 +74,7 @@
 		<!-- repo -->
 		<a
 			href="https://github.com/poloclub/transformer-explainer"
+			title="원본 Transformer Explainer 소스 코드"
 			target="_blank"
 			data-click="github_btn"
 		>
@@ -122,6 +130,18 @@
 
 			.small {
 				font-size: 1.8rem;
+			}
+
+			.ko-badge {
+				font-family: 'Noto Sans KR', sans-serif;
+				font-size: 0.75rem;
+				font-weight: 700;
+				vertical-align: middle;
+				margin-left: 0.3rem;
+				padding: 0.1rem 0.45rem;
+				border-radius: 999px;
+				-webkit-text-fill-color: white;
+				background: theme('colors.purple.500');
 			}
 		}
 		.icons {

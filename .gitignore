@@ -17,3 +17,6 @@ __pycache__
 params_output
 
 static/consent-form.pdf
+# 모델 변환 결과물 (model/README.md 참고) / 복사된 런타임
+/static/model-ko/*.part*
+/static/ort/

@@ -6,8 +6,6 @@
 	import Article from '~/components/article/Article.svelte';
 	import { onMount } from 'svelte';
 	import { Spinner } from 'flowbite-svelte';
-	import Alert from '~/components/Alert.svelte';
-	import GTM from '~/utils/gtm.svelte';
 	import { page } from '$app/stores';
 
 	let topBarHeight = 0;
@@ -66,7 +64,6 @@
 	};
 </script>
 
-<GTM />
 <div
 	id="app"
 	style={`--min-screen-width:${minScreenWidth}px;--min-column-width:${minColumWidth}px;--predicted-color:${predictedColor};`}
@@ -87,10 +84,6 @@
 		<Article></Article>
 	</div>
 </div>
-
-<!-- <div class="alert">
-	<Alert />
-</div> -->
 
 <style lang="scss">
 	.alert {

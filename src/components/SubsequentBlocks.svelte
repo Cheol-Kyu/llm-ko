@@ -29,8 +29,9 @@
 			>
 				<div class="text" class:highlight={$isBoundingBoxActive}>
 					<TextbookTooltip id="blocks">
-						<span class="strong">{$modelMeta.layer_num - $blockIdx - 1}</span> more identical<br
-						/><span class="strong">Transformer<br />Blocks</span>
+						같은 구조의<br /><span class="strong">트랜스포머 블록</span><br /><span class="strong"
+							>{$modelMeta.layer_num - $blockIdx - 1}개</span
+						> 더
 					</TextbookTooltip>
 				</div>
 
@@ -59,7 +60,7 @@
 				</div>
 			{/each}
 			<Tooltip class="popover" triggeredBy={'.transformer-blocks .vector'} placement="right"
-				>vector({$modelMeta.dimension})</Tooltip
+				>벡터({$modelMeta.dimension})</Tooltip
 			>
 		</div>
 		<div class="second-column">

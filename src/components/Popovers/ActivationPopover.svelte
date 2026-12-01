@@ -11,7 +11,7 @@
 
 <CommonPopover
 	className="activation-popover"
-	title="GELU Activation"
+	title="활성화 함수(GELU)"
 	{offset}
 	{triggeredBy}
 	{trigger}
@@ -19,7 +19,7 @@
 	goTo="article-activation"
 >
 	<div class="activation-content">
-		Applies non-linear transformation to linearly transformed output to learn complex patterns.
+		값을 얼마나 통과시킬지 정해서, 모델이 단순한 직선 관계보다 복잡한 패턴을 표현할 수 있게 해요.
 	</div></CommonPopover
 >
 

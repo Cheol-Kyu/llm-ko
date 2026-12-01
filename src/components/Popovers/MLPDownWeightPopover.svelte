@@ -304,7 +304,7 @@
 	};
 </script>
 
-<WeightPopoverCard id="mlp-down" title={'MLP Compression'} bind:isAnimationActive {timeline}>
+<WeightPopoverCard id="mlp-down" title={'MLP 압축'} bind:isAnimationActive {timeline}>
 	<div class="mlp-weight-popover weight-popover-content flex items-center justify-start">
 		<div class="matrix flex flex-col items-center">
 			<div class="tokens" style={`gap:${tokenGap}px`}>
@@ -315,8 +315,8 @@
 		</div>
 		<div class="matrix flex flex-col items-center">
 			<div class="title flex items-center gap-1">
-				Expanded Embeddings <HelpPopover id="mlp-down-emgeddings" 
-					>{`Expanded latent vectors through MLP expansion layer.`}</HelpPopover
+				확장된 임베딩 <HelpPopover id="mlp-down-emgeddings"
+					>{`MLP 확장 층을 지나 커진 벡터예요.`}</HelpPopover
 				>
 			</div>
 			<div class="flex">
@@ -339,8 +339,8 @@
 		</div>
 		<div class="matrix flex flex-col items-center">
 			<div class="title flex items-center gap-1">
-				Compression Weights <HelpPopover id="mlp-down-weights" 
-					>{`Projects expanded latent vectors back to original space. \nParameters that learned in training, fixed in prediction.`}</HelpPopover
+				압축 가중치 <HelpPopover id="mlp-down-weights"
+					>{`커진 벡터를 원래 크기(8192 → 2048)로 되돌려요.\n학습으로 정해진 값이며, 생성할 때는 바뀌지 않아요.`}</HelpPopover
 				>
 			</div>
 			<div class="flex gap-0">
@@ -362,8 +362,8 @@
 		<div class="operator"><div class="symbol plus px-3">+</div></div>
 		<div class="matrix flex flex-col items-center">
 			<div class="title flex items-center gap-1">
-				Compression Bias <HelpPopover id="mlp-down-bias" 
-					>{`Offsets added after compression. \nParameters that learned in training, fixed in prediction.`}</HelpPopover
+				압축 편향 <HelpPopover id="mlp-down-bias"
+					>{`압축한 뒤 더해 주는 값이에요.\n학습으로 정해진 값이며, 생성할 때는 바뀌지 않아요.`}</HelpPopover
 				>
 			</div>
 			<Matrix
@@ -383,7 +383,7 @@
 			<div class="symbol equal px-4">=</div>
 		</div>
 		<div class="matrix flex flex-col items-center">
-			<div class="title">Compressed <br />Embeddings</div>
+			<div class="title">압축된 <br />임베딩</div>
 			<div class="flex">
 				<Matrix
 					className="mlp-down-out"
@@ -408,7 +408,7 @@
 				<Katex
 					displayMode
 					math={`
-	(Emb_{1,1}×W_{1,1} + \\cdots + Emb_{1,768}×W_{768,1})`}
+	(Emb_{1,1}×W_{1,1} + \\cdots + Emb_{1,8192}×W_{8192,1})`}
 				/>
 			</span>
 			<span class="part2">
@@ -419,7 +419,7 @@
 			<Katex
 				displayMode
 				math={`
-	\\sum_{d=1}^{768} Emb_{id} \\cdot Weights_{dj} + Bias_j = Compressed_Emb{ij} 
+	\\sum_{d=1}^{8192} Emb_{id} \\cdot Weights_{dj} + Bias_j = Compressed_Emb{ij} 
 	`}
 			/>
 		</div>

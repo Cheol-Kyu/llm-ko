@@ -12,7 +12,7 @@
 
 <CommonPopover
 	className="residual-popover"
-	title="Residual Connection"
+	title="잔차 연결(Residual Connection)"
 	{offset}
 	{triggeredBy}
 	{trigger}
@@ -21,7 +21,7 @@
 	goTo="article-residual"
 >
 	<div class="residual-content">
-		Adds layer input to output to help preserve information.
+		블록에 들어온 값을 결과에 다시 더해서, 처음 정보가 사라지지 않게 지켜 줘요.
 	</div></CommonPopover
 >
 

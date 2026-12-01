@@ -11,7 +11,7 @@
 
 <CommonPopover
 	className="dropout-popover"
-	title="Dropout"
+	title="드롭아웃(Dropout)"
 	{offset}
 	{triggeredBy}
 	{trigger}
@@ -19,7 +19,8 @@
 	goTo="article-dropout"
 >
 	<div class="dropout-content">
-		Disables randomly selected neurons. Used only during training.
+		학습할 때만 일부 값을 무작위로 꺼서 특정 패턴에 지나치게 맞춰지지 않게 해요. 지금처럼 문장을
+		생성할 때는 사용하지 않아요.
 	</div></CommonPopover
 >
 

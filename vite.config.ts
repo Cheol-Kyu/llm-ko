@@ -1,12 +1,16 @@
 import { sveltekit } from '@sveltejs/kit/vite';
 import { defineConfig } from 'vite';
+import { fileURLToPath } from 'node:url';
+
+const variablesScss = fileURLToPath(new URL('./src/styles/variables.scss', import.meta.url));
 
 export default defineConfig({
 	plugins: [sveltekit()],
 	css: {
 		preprocessorOptions: {
 			scss: {
-				additionalData: `@import 'src/styles/variables.scss';`
+				additionalData: `@import '${variablesScss}';`,
+				silenceDeprecations: ['import', 'global-builtin', 'legacy-js-api']
 			}
 		}
 	},

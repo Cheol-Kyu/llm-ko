@@ -26,13 +26,16 @@ export const isTextbookOpen = writable<boolean>(true);
 export const isModelRunning = writable(false);
 export const isFetchingModel = writable(true);
 export const isLoaded = writable(false);
+export const modelDownloadProgress = writable(0);
+export const modelLoadError = writable(false);
 
+// 교재(대규모 언어 모델 작동 원리 이해하기)에 나오는 예시문
 export const inputTextExample = [
-	'Data visualization empowers users to',
-	'Artificial Intelligence is transforming the',
-	'As the spaceship was approaching the',
-	'On the deserted planet they discovered a',
-	'IEEE VIS conference highlights the'
+	'달면 삼키고 쓰면',
+	'용호는 새 컴퓨터를 샀다. 집에 들어와 그것을',
+	'용호는 도서관에서 소설책을 빌린 후, 열람실로 들어와 그것을',
+	'나는 학교에',
+	'대한민국의 수도는'
 ];
 
 const initialExIdx = 0;
@@ -46,10 +49,17 @@ export const predictedToken = writable<Probability>();
 export const tokens = writable<string[]>(ex0?.tokens);
 export const tokenIds = writable<number[]>(ex0?.tokenIds);
 
+// EleutherAI/polyglot-ko-1.3b (GPT-NeoX 구조)
 export const modelMetaMap: Record<string, ModelMetaData> = {
-	gpt2: { layer_num: 12, attention_head_num: 12, dimension: 768, chunkTotal: 63 },
-	'gpt2-medium': { layer_num: 24, attention_head_num: 16, dimension: 1024 },
-	'gpt2-large': { layer_num: 36, attention_head_num: 20, dimension: 1280 }
+	'polyglot-ko-1.3b': {
+		name: 'Polyglot-Ko 1.3B',
+		layer_num: 24,
+		attention_head_num: 16,
+		dimension: 2048,
+		mlp_dimension: 8192,
+		vocab_size: 30080,
+		vocab_size_label: '30,080'
+	}
 };
 
 // selected token vector
@@ -74,7 +84,7 @@ export const inputText = writable(inputTextExample[initialExIdx]);
 // export const tokens = derived(inputText, ($inputText) => $inputText.trim().split(' '));
 
 // selected model and meta data
-const initialSelectedModel = 'gpt2';
+const initialSelectedModel = 'polyglot-ko-1.3b';
 export const selectedModel = writable(initialSelectedModel);
 export const modelMeta = derived(selectedModel, ($selectedModel) => modelMetaMap[$selectedModel]);
 

@@ -317,13 +317,19 @@
 	};
 </script>
 
-<WeightPopoverCard id="logits" title={'Logits'} bind:isAnimationActive {timeline} bind:isOpen>
+<WeightPopoverCard
+	id="logits"
+	title={'로짓(점수) 계산'}
+	bind:isAnimationActive
+	{timeline}
+	bind:isOpen
+>
 	<div class="weight-popover-content flex items-center justify-start">
 		<div class="matrix flex flex-col items-center">
 			<div class="title flex items-center gap-1">
-				<span>Output<br />Embedding</span>
-				<HelpPopover id="hidden-states" 
-					>{`After passing through all blocks, \nthe final token's embedding vector \ncontains all the contextual information \nfrom the preceding tokens.`}</HelpPopover
+				<span>마지막<br />임베딩</span>
+				<HelpPopover id="hidden-states"
+					>{`모든 블록을 지난 마지막 토큰의 \n임베딩에는 앞 토큰들의 \n문맥 정보가 모두 담겨 있어요.`}</HelpPopover
 				>
 			</div>
 			<Matrix
@@ -341,9 +347,9 @@
 		<div class="operator"><div class="symbol mul pl-3">&times;</div></div>
 		<div class="matrix flex flex-col items-center">
 			<div class="title flex items-center gap-1">
-				Output Projection Weights
-				<HelpPopover id="lm-head-weights" 
-					>{`Transforms the final embedding into a vocabulary distribution.\nParameters were learned in training, fixed in prediction.`}</HelpPopover
+				출력 가중치
+				<HelpPopover id="lm-head-weights"
+					>{`마지막 임베딩을 어휘 사전의 모든 토큰에 대한 점수로 바꿔요.\n학습으로 정해진 값이며, 생성할 때는 바뀌지 않아요.`}</HelpPopover
 				>
 			</div>
 			<div class="flex gap-0">
@@ -360,13 +366,13 @@
 				/>
 			</div>
 
-			<div class="size">({$modelMeta.dimension}, 50,257)</div>
+			<div class="size">({$modelMeta.dimension}, {$modelMeta.vocab_size_label})</div>
 		</div>
 		<div class="operator"><div class="symbol plus">+</div></div>
 		<div class="matrix flex flex-col items-center">
 			<div class="title flex items-center gap-1">
-				Output Projection Bias<HelpPopover id="lm-head-bias" 
-					>{`Offsets added after the transformation.\nParameters were learned in training, fixed in prediction.`}</HelpPopover
+				출력 편향<HelpPopover id="lm-head-bias"
+					>{`곱셈 뒤에 더하는 값이에요. \nPolyglot-Ko는 이 편향 없이 0으로 계산해요.`}</HelpPopover
 				>
 			</div>
 			<Matrix
@@ -380,14 +386,14 @@
 				colorScale={weightColorScale}
 				highlightRow={highlightCol}
 			/>
-			<div class="size">(50,257)</div>
+			<div class="size">({$modelMeta.vocab_size_label})</div>
 		</div>
 		<div class="operator"><div class="symbol equal">=</div></div>
 		<div class="matrix flex flex-col items-center">
 			<div class="title flex items-center gap-1">
-				Logits
-				<HelpPopover id="logits" 
-					>{`Raw scores representing the model’s preference \nfor each vocabulary token before applying softmax.`}</HelpPopover
+				로짓(점수)
+				<HelpPopover id="logits"
+					>{`소프트맥스로 확률을 만들기 전, \n각 토큰이 다음에 올 만한 정도를 나타낸 점수예요.`}</HelpPopover
 				>
 			</div>
 			<div class="flex">
@@ -405,7 +411,7 @@
 					{highlightRow}
 				/>
 			</div>
-			<div class="size">(1, 50,257)</div>
+			<div class="size">(1, {$modelMeta.vocab_size_label})</div>
 		</div>
 	</div>
 	<div class="formula">
@@ -414,7 +420,7 @@
 				<Katex
 					displayMode
 					math={`
-	(Embedding_{1}×Weights_{1,1} + \\cdots + Embedding_{768}×Weights_{768,1})`}
+	(Embedding_{1}×Weights_{1,1} + \\cdots + Embedding_{2048}×Weights_{2048,1})`}
 				/>
 			</span>
 			<span class="part2">
@@ -425,7 +431,7 @@
 			<Katex
 				displayMode
 				math={`
-	\\sum_{d=1}^{768} Embedding_{d} \\cdot Weights_{di} + Bias_j = Logits_{i} 
+	\\sum_{d=1}^{2048} Embedding_{d} \\cdot Weights_{di} + Bias_j = Logits_{i} 
 	`}
 			/>
 		</div>

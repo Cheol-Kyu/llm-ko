@@ -20,7 +20,9 @@
 		blockIdx,
 		temperature,
 		tokenIds,
-		userId
+		userId,
+		modelDownloadProgress,
+		modelLoadError
 	} from '~/store';
 	import LoadingDots from './common/LoadingDots.svelte';
 	import classNames from 'classnames';
@@ -37,7 +39,7 @@
 
 	$: predictedTokenTemp = $predictedToken?.token || '';
 
-	const wordLimit = 12;
+	const wordLimit = 12; // 어절(띄어쓰기 단위) 기준
 	$: exceedLimit = inputTextTemp.split(' ').length >= wordLimit;
 
 	// Text input
@@ -147,7 +149,7 @@
 				class:selectDisabled
 				class="select-button inline-flex shrink-0 items-center justify-center border border-s-0 border-gray-200 bg-white px-3 py-2 text-center text-xs font-medium text-gray-900 first:rounded-s-lg first:border-s last:rounded-e-lg"
 			>
-				Examples<ChevronDownOutline class="pointer-events-none h-4 w-4 text-gray-500" />
+				예시 문장<ChevronDownOutline class="pointer-events-none h-4 w-4 text-gray-500" />
 			</button>
 			<Dropdown bind:open={dropdownOpen} class="example-dropdown">
 				{#each inputTextExample as text, index}
@@ -180,7 +182,7 @@
 						bind:this={inputRef}
 						contenteditable={!disabled}
 						class="text-box"
-						placeholder="Test your own input text"
+						placeholder="직접 문장을 입력해 보세요"
 						on:focus={onFocusInput}
 						on:input={onInput}
 						on:keydown={handleKeyDown}
@@ -212,14 +214,19 @@
 				{/if}
 				{#if $isMobile}
 					<span class="helper-text"
-						>Try the examples. Please use a desktop computer to input GPT-2 prompts directly.</span
+						>모바일에서는 예시 문장만 볼 수 있어요. 직접 입력하려면 컴퓨터로 접속하세요.</span
+					>
+				{:else if $modelLoadError}
+					<span class="helper-text error"
+						>모델 파일을 불러오지 못했어요. 예시 문장으로 살펴보세요.</span
 					>
 				{:else if $isLoaded && $isFetchingModel}
 					<span class="helper-text"
-						>Try the examples while GPT-2 model is being downloaded (600MB)</span
+						>모델 내려받는 중 {Math.round($modelDownloadProgress * 100)}% (약 0.9GB) · 그동안 예시
+						문장을 살펴보세요</span
 					>
 				{:else if exceedLimit}
-					<span class="helper-text">You can enter up to {wordLimit} words.</span>
+					<span class="helper-text">최대 {wordLimit}어절까지 입력할 수 있어요.</span>
 				{/if}
 			</div>
 		</ButtonGroup>
@@ -233,7 +240,7 @@
 			type="submit"
 			on:click={handleSubmit}
 		>
-			Generate
+			생성하기
 		</button>
 	</form>
 	<div class="parameters" data-click="input-parameters">
@@ -353,6 +360,10 @@
 		transform: translate(0, 100%);
 		color: theme('colors.gray.400');
 		font-size: 0.9rem;
+		white-space: nowrap;
+		&.error {
+			color: theme('colors.red.400');
+		}
 	}
 	:global(.generate-button) {
 		padding: 0.4rem 0.8rem;

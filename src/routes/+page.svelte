@@ -19,7 +19,8 @@
 		isOnBlockTransition,
 		blockIdx,
 		isTextbookOpen,
-		userId
+		modelDownloadProgress,
+		modelLoadError
 	} from '~/store';
 	import { PreTrainedTokenizer } from '@xenova/transformers';
 	import Sankey from '~/components/Sankey.svelte';
@@ -38,64 +39,74 @@
 	import { fetchAndMergeChunks } from '~/utils/fetchChunks';
 	import WeightPopovers from '~/components/WeightPopovers.svelte';
 	import { fade } from 'svelte/transition';
-	import { AutoTokenizer } from '@xenova/transformers';
+	import { AutoTokenizer, env } from '@xenova/transformers';
+	import { env as env_public } from '$env/dynamic/public';
 	import { ex0, ex1, ex2, ex3, ex4 } from '~/constants/examples';
 	import BlockTransition from '~/components/BlockTransition.svelte';
 	import QKV from '~/components/QKV.svelte';
 	import Textbook from '~/components/textbook/Textbook.svelte';
 
-	ort.env.wasm.wasmPaths = 'https://cdn.jsdelivr.net/npm/onnxruntime-web@1.23.0/dist/';
+	// onnxruntime-web 의 wasm 파일은 static/ort/ 에서 직접 제공 (외부 API 호출 없음)
+	ort.env.wasm.wasmPaths = `${base}/ort/`;
 	ort.env.logLevel = 'error';
+
+	// 토크나이저도 static/tokenizer/ 에 포함된 파일만 사용
+	env.allowRemoteModels = false;
+	env.allowLocalModels = true;
+	env.localModelPath = `${base}/tokenizer/`;
 
 	let active = false;
 	let appStartTime = Date.now();
 
 	// fetch model
 	onMount(async () => {
-		const gpt2Tokenizer = await AutoTokenizer.from_pretrained('Xenova/gpt2');
+		const tokenizer = await AutoTokenizer.from_pretrained('polyglot-ko-1.3b');
 		active = true;
 
-		const unsubscribe = subscribeInputs(gpt2Tokenizer);
+		const unsubscribe = subscribeInputs(tokenizer);
 
 		if (!$isMobile) {
-			await fetchModel();
+			try {
+				await fetchModel();
+			} catch (e) {
+				console.error('모델을 불러오지 못했습니다:', e);
+				modelLoadError.set(true);
+			}
 		}
 
 		return unsubscribe;
 	});
 
-	// Fetch model onnx
+	// Fetch model onnx (4-bit quantized polyglot-ko-1.3b, split into 10MB chunks)
 	const fetchModel = async () => {
-		const chunkNum = 63; //TODO: move to model meta
-		const chunkUrls = Array(chunkNum)
+		const modelBase = (env_public.PUBLIC_MODEL_URL || `${base}/model-ko`).replace(/\/$/, '');
+		const manifest = await (await fetch(`${modelBase}/manifest.json`)).json();
+		const chunkUrls = Array(manifest.chunks)
 			.fill(0)
-			.map((d, i) => `${base}/model-v2/gpt2.onnx.part${i}`);
+			.map((d, i) => `${modelBase}/${manifest.file}.part${i}`);
 
-		// Fetch from cache
-		const { hasCache, mergedArray } = await fetchAndMergeChunks(chunkUrls);
+		const { hasCache, mergedArray } = await fetchAndMergeChunks(chunkUrls, (done: number) =>
+			modelDownloadProgress.set(done / manifest.chunks)
+		);
 
-		// Create a Blob from the merged array
-		const blob = new Blob([mergedArray], { type: 'application/octet-stream' });
-
-		// Create a URL for the Blob
-		const url = URL.createObjectURL(blob);
-
-		// Create ONNX session using the Blob URL
-		const session = await ort.InferenceSession.create(url, {
-			// logSeverityLevel: 0
-		});
+		const modelBytes = new Uint8Array(mergedArray);
+		let session: ort.InferenceSession;
+		try {
+			session = await ort.InferenceSession.create(modelBytes, {
+				executionProviders: ['webgpu']
+			});
+		} catch (e) {
+			session = await ort.InferenceSession.create(modelBytes, {
+				executionProviders: ['wasm']
+			});
+		}
 
 		modelSession.set(session);
 
 		isFetchingModel.set(false);
 
 		const loadTime = Date.now() - appStartTime;
-		window.dataLayer?.push({
-			event: `model-loaded`,
-			use_cache: hasCache,
-			load_time_ms: loadTime,
-			user_id: $userId
-		});
+		console.info(`model loaded in ${loadTime}ms (cache: ${hasCache})`);
 	};
 
 	// Subscribe inputs

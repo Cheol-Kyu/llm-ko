@@ -14,6 +14,10 @@ type Flow = {
 type MatrixData = number[][];
 
 type ModelMetaData = {
+	name: string;
+	mlp_dimension: number;
+	vocab_size: number;
+	vocab_size_label: string;
 	layer_num: number;
 	attention_head_num: number;
 	dimension: number;

@@ -11,7 +11,7 @@
 
 <CommonPopover
 	className="ln-popover"
-	title="Layer Normalization"
+	title="층 정규화(Layer Normalization)"
 	{offset}
 	{triggeredBy}
 	{trigger}
@@ -19,7 +19,7 @@
 	goTo="article-ln"
 >
 	<div class="ln-content">
-		Normalizes layer input to have a standard distribution for stability.
+		숫자들의 크기를 고르게 맞춰서 계산이 안정적으로 이루어지게 해요.
 	</div></CommonPopover
 >
 

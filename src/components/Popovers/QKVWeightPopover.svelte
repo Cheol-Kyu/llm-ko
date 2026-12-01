@@ -308,7 +308,12 @@
 	// };
 </script>
 
-<WeightPopoverCard id="qkv" title={'Query Key Value'} bind:isAnimationActive {timeline}>
+<WeightPopoverCard
+	id="qkv"
+	title={'쿼리(Q)·키(K)·밸류(V) 만들기'}
+	bind:isAnimationActive
+	{timeline}
+>
 	<div class="weight-popover-content flex items-center justify-start">
 		<div class="matrix flex flex-col items-center">
 			<div class="tokens" style={`gap:${tokenGap}px`}>
@@ -319,11 +324,11 @@
 		</div>
 		<div class="matrix flex flex-col items-center">
 			<div class="title flex items-center gap-1 self-end">
-				Embeddings<HelpPopover id="qkv-emgeddings" 
-					>{`Embeddings originate from tokens \nbut evolve through blocks, becoming \nabstract representations.`}</HelpPopover
+				임베딩<HelpPopover id="qkv-emgeddings"
+					>{`토큰에서 시작한 임베딩은 \n블록을 지날수록 문맥 정보를 \n더 많이 담게 돼요.`}</HelpPopover
 				>
 			</div>
-			<!-- (tokenLen, 768) -->
+			<!-- (tokenLen, 2048) -->
 			<Matrix
 				className="token-embedding"
 				data={embeddingData}
@@ -339,8 +344,8 @@
 		<div class="operator"><div class="symbol mul">&times;</div></div>
 		<div class="matrix flex flex-col items-center">
 			<div class="title flex items-center gap-1">
-				Q·K·V Weights<HelpPopover id="qkv-weights" 
-					>{`Transforms embedding vectors into Query, Key, and Value vectors. \nParameters were learned in training, fixed in prediction.`}</HelpPopover
+				Q·K·V 가중치<HelpPopover id="qkv-weights"
+					>{`임베딩 벡터를 쿼리·키·밸류 벡터로 바꿔요.\n학습으로 정해진 값이며, 생성할 때는 바뀌지 않아요.`}</HelpPopover
 				>
 			</div>
 			<div class="flex gap-0">
@@ -362,8 +367,8 @@
 		<div class="operator"><div class="symbol plus">+</div></div>
 		<div class="matrix flex flex-col items-center">
 			<div class="title flex items-center gap-1">
-				Q·K·V Bias<HelpPopover id="qkv-bias" 
-					>{`Offsets added after transformation. \nParameters that learned in training, fixed in prediction.`}</HelpPopover
+				Q·K·V 편향<HelpPopover id="qkv-bias"
+					>{`곱셈 뒤에 더해 주는 값이에요.\n학습으로 정해진 값이며, 생성할 때는 바뀌지 않아요.`}</HelpPopover
 				>
 			</div>
 			<Matrix
@@ -413,7 +418,7 @@
 				<Katex
 					displayMode
 					math={`
-	(Embedding_{1,1}×Weights_{1,1} + \\cdots + Embedding_{1,768}×Weights_{768,1})`}
+	(Embedding_{1,1}×Weights_{1,1} + \\cdots + Embedding_{1,2048}×Weights_{2048,1})`}
 				/>
 			</span>
 			<span class="part2">
@@ -424,7 +429,7 @@
 			<Katex
 				displayMode
 				math={`
-	\\sum_{d=1}^{768} Embedding_{id} \\cdot Weights_{dj} + Bias_j = QKV_{ij} 
+	\\sum_{d=1}^{2048} Embedding_{id} \\cdot Weights_{dj} + Bias_j = QKV_{ij} 
 	`}
 			/>
 		</div>

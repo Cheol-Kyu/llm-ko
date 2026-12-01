@@ -63,7 +63,7 @@
 					})}
 				data-click={`read-more-btn-${className}`}
 			>
-				Read more
+				자세히 보기
 			</div>
 		{/if}
 	</div></Popover

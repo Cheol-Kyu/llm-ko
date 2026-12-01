@@ -27,7 +27,8 @@ const config = {
 			'~': './src'
 		},
 		paths: {
-			base: process.env.NODE_ENV === 'production' ? '/transformer-explainer' : ''
+			// 예: GitHub Pages 프로젝트 사이트라면 BASE_PATH=/llm-ko npm run build
+			base: process.env.BASE_PATH ?? ''
 		}
 	}
 };
